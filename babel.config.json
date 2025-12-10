@@ -1,0 +1,7 @@
+{
+  "presets": [
+    "@babel/preset-env",
+    "@babel/preset-react",
+    // "@babel/preset-typescript" // No longer needed if all files are converted to JS
+  ]
+}
