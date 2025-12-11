@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 @layer base {
   :root {
@@ -45,12 +45,6 @@
 
     --radius: 0.75rem;
 
-    /* Task status colors */
-    --status-todo: 220 90% 56%;
-    --status-inprogress: 38 92% 50%;
-    --status-done: 142 71% 45%;
-    --status-archived: 220 10% 50%;
-
     /* Priority colors */
     --priority-high: 0 84% 60%;
     --priority-medium: 38 92% 50%;
@@ -60,6 +54,12 @@
     --column-todo: 220 90% 97%;
     --column-inprogress: 38 92% 97%;
     --column-done: 142 71% 97%;
+
+    /* Task status colors */
+    --status-todo: 220 90% 56%;
+    --status-inprogress: var(--priority-medium);
+    --status-done: var(--priority-low);
+    --status-archived: 220 10% 50%;
 
     /* Sidebar */
     --sidebar-background: 0 0% 100%;
@@ -105,12 +105,6 @@
     --input: 220 25% 20%;
     --ring: 187 85% 50%;
 
-    /* Task status colors - dark mode */
-    --status-todo: 220 80% 60%;
-    --status-inprogress: 38 85% 55%;
-    --status-done: 142 65% 50%;
-    --status-archived: 220 10% 45%;
-
     /* Priority colors - dark mode */
     --priority-high: 0 75% 55%;
     --priority-medium: 38 85% 55%;
@@ -120,6 +114,12 @@
     --column-todo: 220 50% 12%;
     --column-inprogress: 38 40% 12%;
     --column-done: 142 40% 10%;
+
+    /* Task status colors - dark mode */
+    --status-todo: 220 80% 60%;
+    --status-inprogress: var(--priority-medium);
+    --status-done: var(--priority-low);
+    --status-archived: 220 10% 45%;
 
     /* Sidebar */
     --sidebar-background: 220 25% 10%;
@@ -138,13 +138,11 @@
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'DM Sans', sans-serif;
+    @apply bg-background text-foreground antialiased;
+    /* It's better to configure 'DM Sans' in tailwind.config.js
+       and just use the `font-sans` utility class on the body. */
+    font-family: 'DM Sans', sans-serif; /* Or use @apply font-sans if configured */
   }
 }
 
