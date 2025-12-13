@@ -72,6 +72,20 @@ function TodoApp() {
     handleClearSelection();
   };
 
+  // Effect to apply the current theme (light/dark mode)
+  React.useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove("light", "dark");
+
+    if (settings.theme === "system") {
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.classList.add(systemTheme);
+      return;
+    }
+
+    root.classList.add(settings.theme);
+  }, [settings.theme]);
+
   return (
     <div className="flex h-screen bg-background text-foreground">
       <FilterSidebar filters={filters} labels={labels} onFiltersChange={setFilters} stats={stats} />

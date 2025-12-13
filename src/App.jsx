@@ -23,10 +23,12 @@ import {
   SidebarInset,
 } from './components/ui/sidebar.jsx';
 import { TasksProvider } from './context/TasksContext.jsx';
+import { useToast } from './components/ui/use-toast.js';
 
 const queryClient = new QueryClient();
 
 const RootLayout = () => {
+  const { toast } = useToast();
   return (
     <SidebarProvider>
       <Sidebar>
@@ -42,7 +44,15 @@ const RootLayout = () => {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Notifications">
+              <SidebarMenuButton
+                tooltip="Notifications"
+                onClick={() =>
+                  toast({
+                    title: "No new notifications",
+                    description: "You're all caught up!",
+                  })
+                }
+              >
                 <Bell />
                 <span>Notifications</span>
               </SidebarMenuButton>
