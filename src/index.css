@@ -135,28 +135,11 @@
     --glass-bg: 220 25% 15% / 0.8;
     --glass-border: 0 0% 100% / 0.1;
   }
-}
-
-@layer base {
   body {
-    @apply bg-background text-foreground antialiased;
-    /* It's better to configure 'DM Sans' in tailwind.config.js
-       and just use the `font-sans` utility class on the body. */
-    font-family: 'DM Sans', sans-serif; /* Or use @apply font-sans if configured */
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }
-
-@layer utilities {
-  .glass {
-    @apply backdrop-blur-xl;
-    background: hsl(var(--glass-bg));
-    border: 1px solid hsl(var(--glass-border));
-  }
-
-  .glass-card {
-    @apply backdrop-blur-lg bg-card/80 border border-border/50 shadow-lg;
-  }
-
+@layer components {
   .status-badge-todo {
     @apply bg-status-todo/15 text-status-todo border border-status-todo/30;
   }
@@ -191,6 +174,16 @@
 
   .kanban-column-done {
     @apply bg-column-done;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl;
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    @apply backdrop-blur-lg bg-card/80 border border-border/50 shadow-lg;
   }
 }
 
